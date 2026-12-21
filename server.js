@@ -20,6 +20,8 @@ app.use(
     origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
   })
 );
+
+
 // Stripe webhook must receive the raw request body.
 app.post(
   "/api/bookings/webhook",
@@ -46,6 +48,11 @@ app.use("/api/bookings", bookingRoutes);
 app.use((req, res) => {
   res.status(404).json({ message: "Not found" });
 });
+
+app.get("/api/health", (req, res) => {
+  res.json({ status: "OK", message: "PG Finder API is running" });
+});
+
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ message: "Something went wrong on our end." });
